@@ -309,7 +309,9 @@ end
 function M.CommentPaste()
 	local comment = M.GetComment()
 	local lines = vim.split(vim.fn.getreg("+"):gsub("\r\n", "\n"), "\n")
-	lines[#lines] = nil
+	if #lines > 1 and lines[#lines] == "" then
+		lines[#lines] = nil
+	end
 
 	local indent = lines[1]:match("^%s*")
 	local tmpindent
