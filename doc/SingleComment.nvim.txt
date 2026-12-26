@@ -1,4 +1,5 @@
 *SingleComment.nvim.txt*              Comment using only single line comments.
+                              For NVIM v0.8.0    Last change: 2026 December 26
 
 ==============================================================================
 Table of Contents                       *SingleComment.nvim-table-of-contents*
@@ -27,10 +28,10 @@ plugin.
 
 CONTENTS                      *SingleComment.nvim-singlecomment.nvim-contents*
 
-- |SingleComment.nvim-features|
-- |SingleComment.nvim-installation|
-- |SingleComment.nvim-keybindings|
-- |SingleComment.nvim-lazy-load-it| **Quickstart**
+- |SingleComment.nvim-singlecomment.nvim-features|
+- |SingleComment.nvim-singlecomment.nvim-installation|
+- |SingleComment.nvim-singlecomment.nvim-keybindings|
+- |SingleComment.nvim-singlecomment.nvim-lazy-load-it| **Quickstart**
 
 
 FEATURES                      *SingleComment.nvim-singlecomment.nvim-features*
@@ -43,10 +44,10 @@ we are ready to work
 
 - counts like 5{comment} and dotrepeat
 - commenting in front of the current line, and start a comment on empty lines
-- toggling a comment in front/top of the current line, |SingleComment.nvim-preview|
+- toggling a comment in front/top of the current line, preview |SingleComment.nvim-singlecomment.nvim-commentahead|
 - pasting as a comment, accounting for indentation
 - block comments in case you really need them, and removing innermost block on cursor,
-    |SingleComment.nvim-preview|
+    preview |SingleComment.nvim-singlecomment.nvim-blockcomment|
 
 
 3. Simplest of them all **~270 loc** in a single file
@@ -194,7 +195,7 @@ BLOCKCOMMENT              *SingleComment.nvim-singlecomment.nvim-blockcomment*
 <https://asciinema.org/a/2VtZyh0Q3Nb5Eytwo0RSp5c2G>
 
 
-OTHER COMMENT PLUGINS*SingleComment.nvim-singlecomment.nvim-other-comment-plugins*
+OTHER COMMENT PLUGINS *SingleComment.nvim-singlecomment.nvim-other-comment-plugins*
 
 - echasnovski/mini.comment <https://github.com/echasnovski/mini.comment>
 - numToStr/Comment.nvim <https://github.com/numToStr/Comment.nvim>
