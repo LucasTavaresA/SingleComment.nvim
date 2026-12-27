@@ -185,7 +185,7 @@ function M.Comment()
 		end
 	end
 
-	local comment_start_pattern = "^" .. comment_patterns[1] .. " "
+	local comment_start_pattern = "^(%s*)" .. comment_patterns[1] .. " ?"
 	local comment_end_pattern = comment_patterns[2] .. "$"
 	local indent_pattern = "^" .. indent
 	local empty_comment_pattern = "^%s*" .. comment_patterns[1] .. "%s*$"
@@ -198,17 +198,18 @@ function M.Comment()
 				.. lines[i]:sub(sc)
 				.. comments[2]
 		elseif not lines[i]:match("^%s*$") then
-			lines[i] = lines[i]:gsub(indent_pattern, "")
-
 			if comment then
-				lines[i] = indent .. comments[1] .. lines[i] .. comments[2]
+				lines[i] = indent
+					.. comments[1]
+					.. lines[i]:gsub(indent_pattern, "")
+					.. comments[2]
 			else
 				-- remove lines with empty comment
 				if lines[i]:match(empty_comment_pattern) then
 					lines[i] = ""
 				else
 					lines[i] = lines[i]
-						:gsub(comment_start_pattern, indent)
+						:gsub(comment_start_pattern, "%1")
 						:gsub(comment_end_pattern, "")
 				end
 			end
